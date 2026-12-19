@@ -1,0 +1,22 @@
+name: CI Validacion Basica
+
+on: 
+    push:
+        branches: [ main, "feature/**"]
+    workflow_dispatch:
+
+jobs:
+    validar:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Descargar codigo
+            uses: actions/checkout@v4
+            
+            - name: Validar archivos del proyecto 
+            - run: |
+                test -f README.md && echo "OK: README.md existe"
+                test -f app.txt && echo "OK: app.txt existe"
+                cat app.txt
+                echo "Validacion automatica completada con exito"
+
+
